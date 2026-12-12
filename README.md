@@ -30,7 +30,7 @@ Koderne virker kun for familier, der ikke har valgt eget password endnu. Nulstil
 `UPDATE users SET pw_hash = NULL WHERE id = 'linelars';` i D1-konsollen i Cloudflare og derefter åbne siden.
 
 ## Baggrundstegning
-Lars' stregtegning ligger i `public/lillebraende.png`. Styrken justeres med `opacity` under `.backdrop` i `public/app.css`.
+Lars' stregtegning er Lars' sepia-tegning, gemt som `public/lillebraende.webp`. Styrken justeres med `opacity` under `.backdrop` i `public/app.css`.
 
 ## Til ChatGPT / Claude
 - MCP-adresse (Claude-connector / ChatGPT udviklertilstand): `https://<adresse>/mcp/<nøgle>`
