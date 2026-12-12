@@ -415,19 +415,6 @@ function toggleMenu(open) {
   if (want) m.querySelector('button').focus();
 }
 
-// ---------- nyheder ----------
-async function loadNews() {
-  try {
-    const { items } = await api('/api/news');
-    if (!items?.length) return;
-    const one = items.map((i) => `<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}<span class="src">${esc(i.source)}</span></a>`).join('');
-    const el = $('#news-items');
-    el.innerHTML = one + one; // dobbelt, så rulningen er sømløs
-    el.style.setProperty('--ticker-dur', `${Math.max(40, items.length * 9)}s`);
-    $('#news').hidden = false;
-  } catch { /* valgfri */ }
-}
-
 // ---------- start ----------
 function legend() {
   $('#legend').innerHTML = Object.entries(state.categories).map(([k, c]) => `<span><span class="dot" style="background:var(--${k})"></span>${esc(c.name)}</span>`).join('');
@@ -482,6 +469,5 @@ async function init() {
   legend(); renderUser();
   await loadMonth();
   if (state.user?.mustChange) showChangePassword({ first: false });
-  loadNews();
 }
 init();

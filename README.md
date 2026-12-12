@@ -8,7 +8,7 @@ Kører gratis på Cloudflare Workers med en D1-database (SQLite).
 - Farver: Line & Lars grøn, Bønne & Christina gul, Christian & Gry rød, Udlejning grå
 - Alle kan se kalenderen; login (ét User ID per familie) for at booke i egen farve eller som udlejning
 - Første login med startkode → vælg eget password (8 tegn, store+små bogstaver, tal). Husker enheden i et år
-- Servicemeddelelse nederst, nyhedsbjælke fra Lolland-Falster (Google News)
+- Servicemeddelelse nederst og link til Facebook-gruppen "4850 Stubbekøbing – Vi hjælper hinanden"
 - Indstillinger: skift password, eksport/import af .ics, Google Kalender-abonnement, nøgle til ChatGPT/Claude
 
 ## User ID'er
