@@ -443,6 +443,7 @@ async function init() {
   $('#next').addEventListener('click', () => go(1));
   $('#today').addEventListener('click', () => { state.year = now.getFullYear(); state.month = now.getMonth(); loadMonth(); });
   $('#btn-login').addEventListener('click', () => showLogin());
+  $('#btn-settings').addEventListener('click', () => requireLogin(() => showSettings()));
   $('#btn-book').addEventListener('click', () => requireLogin(() => showBookingForm()));
   $('#btn-user').addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
   document.addEventListener('click', () => toggleMenu(false));
