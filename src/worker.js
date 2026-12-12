@@ -242,9 +242,9 @@ async function news(env, ctx) {
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
   const sources = [
+    'https://www.dr.dk/nyheder/service/feeds/regionale/sjaelland',
     `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:7d')}&hl=da&gl=DK&ceid=DK:da`,
     `https://www.bing.com/news/search?format=RSS&q=${encodeURIComponent(q)}&mkt=da-DK`,
-    'https://www.dr.dk/nyheder/service/feeds/regionale/sjaelland',
   ];
   // Til brede regionale feeds: foretræk historier om Lolland-Falster, ellers vis hele regionen
   const local = /lolland|falster|guldborgsund|stubbekøbing|nykøbing|sakskøbing|maribo|nakskov|marielyst|gedser|nysted|rødby|møn\b|bogø|farø/i;
