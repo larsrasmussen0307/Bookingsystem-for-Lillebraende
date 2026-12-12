@@ -237,17 +237,26 @@ async function setMessage(env, user, text) {
 // ---------- nyheder (Breaking News-bjælke) ----------
 async function news(env, ctx) {
   const q = env.NEWS_QUERY || 'Stubbekøbing OR Guldborgsund OR Falster OR Lolland';
-  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:7d')}&hl=da&gl=DK&ceid=DK:da`;
-  const cacheKey = new Request('https://cache.lillebraende/news?q=' + encodeURIComponent(q));
+  const cacheKey = new Request('https://cache.lillebraende/news2?q=' + encodeURIComponent(q));
   const cache = caches.default;
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
+  const sources = [
+    `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:7d')}&hl=da&gl=DK&ceid=DK:da`,
+    `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&setlang=da&cc=DK`,
+  ];
   let items = [];
-  try {
-    const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Lillebraende booking)' }, cf: { cacheTtl: 900 } });
-    if (r.ok) items = parseRSS(await r.text()).slice(0, 12);
-  } catch { /* nyheder er valgfri */ }
-  const res = json({ items }, 200, { 'cache-control': 'public, max-age=900' });
+  const tried = [];
+  for (const url of sources) {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15', 'accept-language': 'da-DK,da;q=0.9' } });
+      const text = r.ok ? await r.text() : '';
+      items = parseRSS(text).slice(0, 12);
+      tried.push(`${new URL(url).hostname}:${r.status}:${items.length}`);
+      if (items.length) break;
+    } catch (e) { tried.push(`${new URL(url).hostname}:error`); }
+  }
+  const res = json({ items, tried }, 200, { 'cache-control': 'public, max-age=900' });
   if (items.length) ctx.waitUntil(cache.put(cacheKey, res.clone()));
   return res;
 }
@@ -262,9 +271,11 @@ export function parseRSS(xml) {
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const get = (tag) => { const t = m[1].match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)); return t ? decode(t[1]) : ''; };
     let title = get('title');
-    const source = get('source');
+    const source = get('source') || get('News:Source');
+    let link = get('link');
+    const real = link.match(/[?&]url=([^&]+)/);
+    if (real && /bing\.com/.test(link)) { try { link = decodeURIComponent(real[1]); } catch {} }
     if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
-    const link = get('link');
     if (title && /^https?:\/\//.test(link)) items.push({ title, link, source, date: get('pubDate') });
   }
   return items;
