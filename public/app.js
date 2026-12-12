@@ -298,7 +298,7 @@ function wireEdit() {
 // ---------- servicemeddelelse ----------
 function renderMessage() {
   const m = state.message, el = $('#service');
-  el.classList.toggle('empty', !m);
+  el.hidden = !m; // ingen meddelelse → intet felt
   $('#service-text').innerHTML = m
     ? `${esc(m.text)}<small>— ${esc(m.by)}, ${esc(new Date(m.at).toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }))}</small>`
     : 'Ingen servicemeddelelser lige nu.';
@@ -325,9 +325,12 @@ function showMessageEditor() {
 // ---------- indstillinger ----------
 function showSettings(tab = 'password') {
   const origin = location.origin;
-  const tabs = { password: 'Password', kalender: 'Eksport og import', google: 'Google Kalender', ai: 'ChatGPT / Claude' };
+  const tabs = { password: 'Password', besked: 'Servicemeddelelse', kalender: 'Eksport og import', google: 'Google Kalender', ai: 'ChatGPT / Claude' };
   const body = {
     password: `<div class="settings-sec"><h4>Skift password</h4><p>Passwordet deles af jeres familie. Skifter du det, bliver andre enheder logget ud.</p><button class="btn primary" id="chpw">Skift password…</button></div>`,
+    besked: `<div class="settings-sec"><h4>Servicemeddelelse</h4><p>Vises nederst på siden for alle, fx når der kommer en håndværker. Uden meddelelse vises feltet slet ikke.</p>
+      ${state.message ? `<p style="color:var(--text)">Nu: “${esc(state.message.text)}”</p>` : ''}
+      <button class="btn primary" id="msgedit">${state.message ? 'Ret eller fjern meddelelse…' : 'Skriv meddelelse…'}</button></div>`,
     kalender: `
       <div class="settings-sec"><h4>Eksporter kalender</h4><p>Hent alle bookinger som en .ics-fil – samme format som Google Kalender, Apple Kalender og Outlook bruger.</p>
         <a class="btn" href="/api/export.ics" download>Hent lillebraende.ics</a></div>
@@ -360,6 +363,7 @@ function showSettings(tab = 'password') {
   dlg.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => showSettings(b.dataset.tab)));
   wireCopy();
   $('#chpw', dlg)?.addEventListener('click', () => showChangePassword());
+  $('#msgedit', dlg)?.addEventListener('click', () => showMessageEditor());
   $('#file', dlg)?.addEventListener('change', async (e) => {
     const file = e.target.files[0]; if (!file) return;
     $('#ierr', dlg).textContent = ''; $('#iresult', dlg).textContent = 'Importerer…';
