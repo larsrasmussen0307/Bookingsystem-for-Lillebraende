@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bookingsystem for Lillebrænde</title>
+  <meta name="description" content="Fælles booking af sommerhuset Lillebrænde">
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="news" id="news" hidden>
+    <span class="news-label">Nyt fra Falster</span>
+    <div class="news-track"><div class="news-items" id="news-items"></div></div>
+  </div>
+
+  <header class="top">
+    <h1>Bookingsystem for Lillebrænde</h1>
+    <div class="top-actions">
+      <button class="btn primary" id="btn-book" hidden>+ Ny booking</button>
+      <button class="btn" id="btn-login">Log ind</button>
+      <div class="menu-wrap" id="user-menu-wrap" hidden>
+        <button class="btn user-chip" id="btn-user" aria-haspopup="menu" aria-expanded="false">
+          <span class="dot" id="user-dot"></span><span id="user-name"></span>
+        </button>
+        <div class="menu" id="user-menu" role="menu" hidden>
+          <button role="menuitem" data-action="settings">Indstillinger</button>
+          <button role="menuitem" data-action="logout">Log ud</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="cal-card">
+    <div class="cal-head">
+      <div class="cal-nav">
+        <button class="icon-btn" id="prev" aria-label="Forrige måned">‹</button>
+        <h2 id="month-title" aria-live="polite"></h2>
+        <button class="icon-btn" id="next" aria-label="Næste måned">›</button>
+      </div>
+      <button class="btn small" id="today">I dag</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="cal" id="cal" role="grid" aria-labelledby="month-title"></div>
+  </main>
+
+  <footer class="service" id="service">
+    <span class="service-icon" aria-hidden="true">ⓘ</span>
+    <span class="service-text" id="service-text"></span>
+    <button class="link" id="service-edit" hidden>Rediger</button>
+  </footer>
+
+  <dialog id="dlg" class="sheet"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

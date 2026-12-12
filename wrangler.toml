@@ -1,0 +1,15 @@
+name = "lillebraende"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lillebraende"
+
+[vars]
+# Søgning til nyhedsbjælken (Google News RSS). Kan ændres uden kodeændring.
+NEWS_QUERY = "Stubbekøbing OR Guldborgsund OR Falster OR Lolland"
